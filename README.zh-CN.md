@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <strong>匿名、免 key、纯 API 的多引擎搜索插件 —— 同时提供可移植的 Agent Plugins v1 包与 MiniMax Code（MCode）本地插件格式。</strong>
+  <strong>免费、匿名、免 key 的多引擎搜索，为 AI Agent 提供 5 个 Web 引擎 + 7 个平台 API 的合并结果 —— 不需要 API key，也不做 HTML 抓取。</strong>
 </p>
 
 <p align="center">
   <a href="https://agent-plugins.org/specification"><img alt="Agent Plugins v1" src="https://img.shields.io/badge/Agent%20Plugins-v1.0.0-6d28d9"></a>
-  <img alt="Node.js >= 22" src="https://img.shields.io/badge/Node.js-%E2%89%A522-339933">
+  <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js-22%2B-339933">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-blue">
   <img alt="Dependencies none" src="https://img.shields.io/badge/dependencies-0-brightgreen">
 </p>

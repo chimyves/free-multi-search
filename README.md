@@ -5,12 +5,12 @@
 </p>
 
 <p align="center">
-  <strong>Anonymous, keyless, API-only multi-engine search — packaged as a portable Agent Plugins v1 plugin and a MiniMax Code (MCode) local plugin.</strong>
+  <strong>Free, anonymous, keyless multi-engine search for AI agents — 5 web engines + 7 platform APIs, merged results, no API keys, no HTML scraping.</strong>
 </p>
 
 <p align="center">
   <a href="https://agent-plugins.org/specification"><img alt="Agent Plugins v1" src="https://img.shields.io/badge/Agent%20Plugins-v1.0.0-6d28d9"></a>
-  <img alt="Node.js >= 22" src="https://img.shields.io/badge/Node.js-%E2%89%A522-339933">
+  <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js-22%2B-339933">
   <img alt="License MIT" src="https://img.shields.io/badge/License-MIT-blue">
   <img alt="Dependencies none" src="https://img.shields.io/badge/dependencies-0-brightgreen">
 </p>

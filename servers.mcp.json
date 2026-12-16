@@ -12,7 +12,7 @@
         "SEARCH_MAX_RESULTS": "8",
         "SEARCH_TIMEOUT_MS": "20000"
       },
-      "description": "Free API-only web and platform search (anonymous keyless providers).",
+      "description": "Free, anonymous, keyless API-only web and platform search.",
       "timeout": 30000
     }
   }
