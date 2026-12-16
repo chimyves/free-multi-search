@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 330" width="1020" height="330" role="img" aria-label="Search flow diagram">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1020" height="330" rx="24" fill="#ffffff"/>
+  <text x="36" y="46" font-size="22" font-weight="700" fill="#0f172a" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Search flow</text>
+  <text x="36" y="70" font-size="13" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Every call returns per-provider status; partial failures never hide successful results.</text>
+
+  <rect x="28" y="100" width="150" height="122" rx="14" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="42" y="128" font-size="13" font-weight="700" fill="#312e81" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">1 · Request</text>
+  <text x="42" y="152" font-size="11.5" fill="#3730a3" font-family="Consolas, Menlo, monospace">query</text>
+  <text x="42" y="172" font-size="11.5" fill="#3730a3" font-family="Consolas, Menlo, monospace">providers?</text>
+  <text x="42" y="192" font-size="11.5" fill="#3730a3" font-family="Consolas, Menlo, monospace">max_results?</text>
+  <text x="42" y="212" font-size="11.5" fill="#3730a3" font-family="Consolas, Menlo, monospace">time_range?</text>
+
+  <line x1="178" y1="161" x2="196" y2="161" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+  <rect x="202" y="100" width="178" height="122" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="216" y="128" font-size="13" font-weight="700" fill="#0f172a" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">2 · Route</text>
+  <text x="216" y="152" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">explicit providers or default</text>
+  <text x="216" y="172" font-size="11.5" fill="#334155" font-family="Consolas, Menlo, monospace">exa · keenable · anysearch</text>
+  <text x="216" y="192" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">skip providers in cooldown</text>
+  <text x="216" y="212" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">20 s total budget</text>
+
+  <line x1="380" y1="161" x2="398" y2="161" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+  <rect x="404" y="100" width="178" height="122" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="2"/>
+  <text x="418" y="128" font-size="13" font-weight="700" fill="#155e75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">3 · Fetch</text>
+  <text x="418" y="152" font-size="11.5" fill="#0e7490" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">parallel anonymous API calls</text>
+  <text x="418" y="172" font-size="11.5" fill="#0e7490" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">5 web engines · 7 platforms</text>
+  <text x="418" y="192" font-size="11.5" fill="#0e7490" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">per-provider timeouts</text>
+  <text x="418" y="212" font-size="11.5" fill="#0e7490" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">abort slow providers</text>
+
+  <line x1="582" y1="161" x2="600" y2="161" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+  <rect x="606" y="100" width="180" height="122" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="620" y="128" font-size="13" font-weight="700" fill="#0f172a" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">4 · Merge &amp; rank</text>
+  <text x="620" y="152" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">URL-normalize dedupe</text>
+  <text x="620" y="172" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">cross-domain round-robin</text>
+  <text x="620" y="192" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">freshness if supported</text>
+  <text x="620" y="212" font-size="11.5" fill="#334155" font-family="Consolas, Menlo, monospace">limit max_results</text>
+
+  <line x1="786" y1="161" x2="804" y2="161" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+  <rect x="810" y="100" width="182" height="122" rx="14" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="824" y="128" font-size="13" font-weight="700" fill="#166534" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">5 · Response</text>
+  <text x="824" y="152" font-size="11.5" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">provider status lines</text>
+  <text x="824" y="172" font-size="11.5" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">titles + links + snippets</text>
+  <text x="824" y="192" font-size="11.5" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">source tags [exa, keenable]</text>
+  <text x="824" y="212" font-size="11.5" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">untrusted-data notice</text>
+
+  <rect x="28" y="244" width="964" height="58" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="46" y="267" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">time_range: native (keenable, tavily) · client-side filter (exa) · soft hint (parallel) · ignored (anysearch)</text>
+  <text x="46" y="288" font-size="11.5" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Cooldowns (in-memory): 429 → 10 min · 401/403 → 30 min · network/5xx/invalid response → 60 s</text>
+</svg>

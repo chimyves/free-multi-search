@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "free-search",
+  "version": "1.0.0",
+  "description": "Anonymous keyless API-only search: 5 web engines and 7 platform APIs with merged results and explicit per-provider status. No HTML scraping, no DuckDuckGo, no API keys.",
+  "author": {
+    "name": "chim"
+  },
+  "homepage": "https://github.com/chimyves/free-multi-search",
+  "repository": "https://github.com/chimyves/free-multi-search",
+  "license": "MIT",
+  "keywords": [
+    "search",
+    "web-search",
+    "mcp",
+    "mcp-server",
+    "free-api",
+    "keyless"
+  ]
+}

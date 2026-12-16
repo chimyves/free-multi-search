@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" role="img" aria-label="free-multi-search architecture diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="600" rx="24" fill="#ffffff"/>
+  <text x="40" y="52" font-size="24" font-weight="700" fill="#0f172a" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">free-multi-search · Agent Plugins v1 architecture</text>
+  <text x="40" y="78" font-size="14" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">One portable plugin directory → any compatible agent</text>
+
+  <rect x="40" y="120" width="210" height="260" rx="18" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="60" y="154" font-size="16" font-weight="700" fill="#312e81" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Agent / Client</text>
+  <text x="60" y="184" font-size="13" fill="#3730a3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">MiniMax Code (MCode)</text>
+  <text x="60" y="207" font-size="13" fill="#3730a3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">VS Code · Cursor</text>
+  <text x="60" y="230" font-size="13" fill="#3730a3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">GitHub Copilot · Codex</text>
+  <text x="60" y="253" font-size="13" fill="#3730a3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">OpenClaw · Hermes Agent</text>
+  <text x="60" y="276" font-size="13" fill="#3730a3" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Kiro · Grok Bot · OpenHands …</text>
+  <rect x="60" y="300" width="170" height="56" rx="10" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="145" y="323" font-size="12" text-anchor="middle" fill="#4338ca" font-weight="600" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Agent Plugins v1 client</text>
+  <text x="145" y="342" font-size="11" text-anchor="middle" fill="#6366f1" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">discovers components</text>
+
+  <line x1="250" y1="220" x2="318" y2="220" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="284" y="207" font-size="11" text-anchor="middle" fill="#475569" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">load</text>
+
+  <rect x="324" y="110" width="350" height="400" rx="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="346" y="146" font-size="17" font-weight="700" fill="#0f172a" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">free-multi-search plugin</text>
+  <text x="346" y="168" font-size="12" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">portable package root</text>
+
+  <rect x="346" y="184" width="306" height="34" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="358" y="206" font-size="12" fill="#0f172a" font-family="Consolas, Menlo, monospace">plugin.json</text>
+  <text x="470" y="206" font-size="11" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Agent Plugins manifest</text>
+  <rect x="346" y="224" width="306" height="34" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="358" y="246" font-size="12" fill="#0f172a" font-family="Consolas, Menlo, monospace">mcp.json</text>
+  <text x="470" y="246" font-size="11" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">stdio MCP configuration</text>
+  <rect x="346" y="264" width="306" height="34" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="358" y="286" font-size="12" fill="#0f172a" font-family="Consolas, Menlo, monospace">skills/search-router/</text>
+  <text x="530" y="286" font-size="11" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">routing skill</text>
+
+  <rect x="346" y="316" width="306" height="132" rx="12" fill="#ecfeff" stroke="#67e8f9"/>
+  <text x="362" y="342" font-size="13" font-weight="700" fill="#155e75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Local stdio MCP server</text>
+  <text x="362" y="360" font-size="11" fill="#0e7490" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Node.js ≥ 22 · zero dependencies · no API keys</text>
+  <rect x="358" y="374" width="88" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="402" y="392" font-size="11" text-anchor="middle" fill="#155e75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">search_web</text>
+  <rect x="454" y="374" width="102" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="505" y="392" font-size="11" text-anchor="middle" fill="#155e75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">search_platform</text>
+  <rect x="564" y="374" width="78" height="28" rx="14" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="603" y="392" font-size="10.5" text-anchor="middle" fill="#155e75" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">search_providers</text>
+  <text x="362" y="430" font-size="11" fill="#0e7490" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">MCP protocol 2024-11-05 / 2025-03-26 / 2025-06-18</text>
+
+  <text x="346" y="480" font-size="11" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">MCode local format also included:</text>
+  <text x="346" y="496" font-size="11" fill="#64748b" font-family="Consolas, Menlo, monospace">.minimax-plugin/plugin.json · servers.mcp.json</text>
+
+  <line x1="674" y1="240" x2="736" y2="240" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="705" y="227" font-size="11" text-anchor="middle" fill="#475569" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">HTTPS</text>
+
+  <rect x="742" y="120" width="218" height="170" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="760" y="150" font-size="14" font-weight="700" fill="#166534" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Web engines · keyless APIs</text>
+  <text x="760" y="176" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">exa · keenable · anysearch</text>
+  <text x="760" y="198" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">tavily (optional)</text>
+  <text x="760" y="220" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">parallel (English)</text>
+  <text x="760" y="250" font-size="11" fill="#15803d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">HTTPS REST / MCP endpoints</text>
+  <text x="760" y="268" font-size="11" fill="#15803d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">no key · no HTML scraping</text>
+
+  <rect x="742" y="306" width="218" height="170" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="760" y="336" font-size="14" font-weight="700" fill="#166534" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Platform APIs · keyless</text>
+  <text x="760" y="362" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">npm · Hacker News</text>
+  <text x="760" y="384" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Stack Overflow · Wikipedia</text>
+  <text x="760" y="406" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Juejin · Bilibili · Qiita</text>
+  <text x="760" y="436" font-size="11" fill="#15803d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">7 direct platform APIs</text>
+  <text x="760" y="454" font-size="11" fill="#15803d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">strict max_results truncation</text>
+
+  <rect x="40" y="524" width="920" height="50" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="60" y="546" font-size="12" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Results: per-provider status + merged, URL-normalized, domain-diverse list · partial failures reported · cooldown on 429/5xx</text>
+  <text x="60" y="564" font-size="11" fill="#64748b" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Not included: DuckDuckGo · HTML scrapers · paid/registered-key APIs · local CLI engines · GitHub (use gh CLI or dedicated GitHub tools)</text>
+</svg>

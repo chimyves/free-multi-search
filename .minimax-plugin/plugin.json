@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "free-search",
+  "displayName": "Free Search",
+  "version": "1.0.0",
+  "description": "Anonymous keyless API-only search: 5 web engines and 7 platform APIs with merged results and explicit per-provider status. No HTML scraping, no DuckDuckGo, no API keys.",
+  "author": "chim",
+  "icon": "icon.png",
+  "darkIcon": "icon-dark.png",
+  "category": "Tools",
+  "exampleQueries": [
+    "搜索最近的 AI Agent 框架对比",
+    "Search the web for the latest PostgreSQL release notes",
+    "在 npm 上找 MCP 相关的包"
+  ],
+  "apps": [],
+  "mcpServers": [
+    "servers.mcp.json"
+  ],
+  "skills": [
+    "skills/search-router/SKILL.md"
+  ]
+}

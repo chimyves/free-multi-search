@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "free-search": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./server.mjs"
+      ],
+      "env": {
+        "SEARCH_LANG": "zh",
+        "SEARCH_MAX_RESULTS": "8",
+        "SEARCH_TIMEOUT_MS": "20000"
+      },
+      "description": "Free API-only web and platform search (anonymous keyless providers).",
+      "timeout": 30000
+    }
+  }
+}
