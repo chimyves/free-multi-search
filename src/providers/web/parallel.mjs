@@ -1,6 +1,7 @@
 import { mcpCallText } from "../../core/http.mjs";
 import { cleanText } from "../../core/text.mjs";
 import { uniqueSources } from "../../core/sources.mjs";
+import { SNIPPET_MAX_CHARS } from "../../registry.mjs";
 
 const URL = "https://search.parallel.ai/mcp";
 const SESSION = (() => {
@@ -75,7 +76,7 @@ export async function search(query, options = {}) {
       const source = { url: String(row.url) };
       if (row.title) source.title = String(row.title);
       const excerpt = Array.isArray(row.excerpts) ? row.excerpts.find((e) => String(e || "").trim()) : "";
-      if (excerpt) source.snippet = cleanText(excerpt, 300);
+      if (excerpt) source.snippet = cleanText(excerpt, SNIPPET_MAX_CHARS);
       if (row.publish_date) source.publishedAt = String(row.publish_date);
       return source;
     });

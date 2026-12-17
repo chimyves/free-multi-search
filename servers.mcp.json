@@ -9,7 +9,7 @@
       ],
       "env": {
         "SEARCH_LANG": "zh",
-        "SEARCH_MAX_RESULTS": "8",
+        "SEARCH_MAX_RESULTS": "5",
         "SEARCH_TIMEOUT_MS": "20000"
       },
       "description": "Free, anonymous, keyless API-only web and platform search.",

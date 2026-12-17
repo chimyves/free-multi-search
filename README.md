@@ -38,7 +38,7 @@
 
 | Tool | Parameters | Behaviour |
 |---|---|---|
-| `search_web` | `query` (required); `providers?` (subset of `exa`, `keenable`, `anysearch`, `tavily`, `parallel`, default `exa, keenable, anysearch`); `max_results?` (1–20, default 8); `time_range?` (`day`, `week`, `month`, `year`) | Calls the selected engines in parallel, merges and de-duplicates results, reports per-provider status, latency and `time_range` handling. Partial failures do not hide successful results; all-failed calls return an explicit tool error. |
+| `search_web` | `query` (required); `providers?` (subset of `exa`, `keenable`, `anysearch`, `tavily`, `parallel`, default `exa, keenable, anysearch`); `max_results?` (1–20, default 5); `time_range?` (`day`, `week`, `month`, `year`) | Calls the selected engines in parallel, merges and de-duplicates results, reports per-provider status, latency and `time_range` handling. Partial failures do not hide successful results; all-failed calls return an explicit tool error. |
 | `search_platform` | `platform` (required: `npm`, `hn`, `stackoverflow`, `wikipedia`, `juejin`, `bilibili`, `qiita`); `query` (required); `max_results?` (1–10, default 5); `lang?` (`zh`, `en`, `ja`; Wikipedia only) | Queries one platform API directly and strictly truncates to `max_results`. |
 | `search_providers` | none | No network. Lists every provider's capabilities, default provider set and current in-process cooldown state. |
 
@@ -108,7 +108,7 @@ All settings are optional, non-secret environment values in `mcp.json` / `server
 | Variable | Default | Description |
 |---|---|---|
 | `SEARCH_LANG` | `zh` | Default language for the Wikipedia host (`zh`, `en`, `ja`). |
-| `SEARCH_MAX_RESULTS` | `8` | Default `max_results` for `search_web` (1–20). |
+| `SEARCH_MAX_RESULTS` | `5` | Default `max_results` for `search_web` (1–20). |
 | `SEARCH_TIMEOUT_MS` | `20000` | Total time budget for one `search_web` call (2000–60000 ms). |
 
 ## Usage examples

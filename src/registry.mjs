@@ -1,5 +1,7 @@
 export const SERVER_NAME = "free-search";
 export const VERSION = "1.0.0";
+export const DEFAULT_MAX_RESULTS = 5;
+export const SNIPPET_MAX_CHARS = 220;
 
 export const WEB_PROVIDERS = {
   exa: {

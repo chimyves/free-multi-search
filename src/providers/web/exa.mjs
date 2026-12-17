@@ -1,6 +1,7 @@
 import { mcpCallText } from "../../core/http.mjs";
 import { cleanText, formatDate } from "../../core/text.mjs";
 import { uniqueSources } from "../../core/sources.mjs";
+import { SNIPPET_MAX_CHARS } from "../../registry.mjs";
 
 const URL = "https://mcp.exa.ai/mcp";
 const DAY_MS = 86400000;
@@ -31,7 +32,7 @@ export async function search(query, options = {}) {
     if (!url) continue;
     const source = { url };
     if (title) source.title = title;
-    if (highlights) source.snippet = cleanText(highlights, 300);
+    if (highlights) source.snippet = cleanText(highlights, SNIPPET_MAX_CHARS);
     const date = formatDate(published);
     if (date) source.publishedAt = date;
     if (withinTimeWindow(source.publishedAt, timeRange)) sources.push(source);

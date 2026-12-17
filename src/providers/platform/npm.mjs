@@ -20,7 +20,7 @@ export async function search(query, options = {}) {
     const link = (pkg.links && pkg.links.npm) || ("https://www.npmjs.com/package/" + pkg.name);
     const source = { url: link, title: String(pkg.name) };
     const desc = pkg.description ? cleanText(pkg.description, 160) : "";
-    if (pkg.version || desc) source.snippet = cleanText("v" + (pkg.version || "?") + (desc ? " — " + desc : ""), 300);
+    if (pkg.version || desc) source.snippet = cleanText("v" + (pkg.version || "?") + (desc ? " — " + desc : ""), 200);
     sources.push(source);
   }
   return { sources: uniqueSources(sources, maxResults) };

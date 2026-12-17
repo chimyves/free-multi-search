@@ -1,6 +1,7 @@
 import { fetchJson } from "../../core/http.mjs";
 import { cleanText } from "../../core/text.mjs";
 import { uniqueSources } from "../../core/sources.mjs";
+import { SNIPPET_MAX_CHARS } from "../../registry.mjs";
 
 const URL = "https://api.anysearch.com/v1/search";
 
@@ -20,7 +21,7 @@ export async function search(query, options = {}) {
     .map((row) => {
       const source = { url: String(row.url) };
       if (row.title) source.title = String(row.title);
-      if (row.snippet) source.snippet = cleanText(row.snippet, 300);
+      if (row.snippet) source.snippet = cleanText(row.snippet, SNIPPET_MAX_CHARS);
       return source;
     });
   return { sources: uniqueSources(sources, maxResults) };

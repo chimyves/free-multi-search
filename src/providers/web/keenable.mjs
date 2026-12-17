@@ -1,6 +1,7 @@
 import { mcpCallText } from "../../core/http.mjs";
 import { cleanText, formatDate } from "../../core/text.mjs";
 import { uniqueSources } from "../../core/sources.mjs";
+import { SNIPPET_MAX_CHARS } from "../../registry.mjs";
 
 const URL = "https://api.keenable.ai/mcp";
 
@@ -31,7 +32,7 @@ export async function search(query, options = {}) {
     if (!url) continue;
     const source = { url };
     if (title) source.title = title;
-    if (snippets) source.snippet = cleanText(snippets, 300);
+    if (snippets) source.snippet = cleanText(snippets, SNIPPET_MAX_CHARS);
     const date = formatDate(published);
     if (date) source.publishedAt = date;
     sources.push(source);

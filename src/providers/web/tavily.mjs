@@ -1,6 +1,7 @@
 import { fetchJson } from "../../core/http.mjs";
 import { cleanText } from "../../core/text.mjs";
 import { uniqueSources } from "../../core/sources.mjs";
+import { SNIPPET_MAX_CHARS } from "../../registry.mjs";
 
 const URL = "https://api.tavily.com/search";
 
@@ -25,7 +26,7 @@ export async function search(query, options = {}) {
     .map((row) => {
       const source = { url: String(row.url) };
       if (row.title) source.title = String(row.title);
-      if (row.content) source.snippet = cleanText(row.content, 300);
+      if (row.content) source.snippet = cleanText(row.content, SNIPPET_MAX_CHARS);
       return source;
     });
   return { sources: uniqueSources(sources, maxResults) };

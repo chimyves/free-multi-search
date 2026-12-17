@@ -62,6 +62,19 @@ test("searchWeb merges default providers, dedupes and reports status", async () 
   assert.ok(!text.includes("A dup"));
 });
 
+test("searchWeb defaults to 5 results and caps snippets at 220 chars", async () => {
+  const longSnippet = "x".repeat(500);
+  const rows = Array.from({ length: 8 }, (_, i) => ({ url: "https://s" + i + ".example/p", title: "S" + i, snippet: longSnippet }));
+  route([["api.anysearch.com", () => jsonResponse({ code: 0, data: { results: rows } })]]);
+  const text = await searchWeb({ query: "default", providers: ["anysearch"] });
+  const items = text.split("\n").filter((line) => /^\d+\. \[/.test(line));
+  assert.equal(items.length, 5);
+  for (const line of items) {
+    const part = line.split(" — ")[1] || "";
+    assert.ok(part.length <= 220, "snippet length " + part.length);
+  }
+});
+
 test("searchWeb reports partial failures and applies cooldown", async () => {
   let exaCalls = 0;
   let keenableCalls = 0;

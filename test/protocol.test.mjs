@@ -59,6 +59,9 @@ test("initialize, tools/list expose the three tools and schemas", async () => {
     assert.deepEqual(platformTool.inputSchema.properties.platform.enum, ["npm", "hn", "stackoverflow", "wikipedia", "juejin", "bilibili", "qiita"]);
     const webTool = list.result.tools.find((tool) => tool.name === "search_web");
     assert.deepEqual(webTool.inputSchema.properties.providers.items.enum, ["exa", "keenable", "anysearch", "tavily", "parallel"]);
+    assert.match(webTool.inputSchema.properties.max_results.description, /Default 5/);
+    assert.match(webTool.description, /defaults to exa, keenable, anysearch/);
+    assert.ok(JSON.stringify(list.result.tools).length < 1600, "tool schema too large: " + JSON.stringify(list.result.tools).length);
   } finally {
     server.child.kill();
   }

@@ -38,7 +38,7 @@
 
 | 工具 | 参数 | 行为 |
 |---|---|---|
-| `search_web` | `query`（必填）；`providers?`（`exa`、`keenable`、`anysearch`、`tavily`、`parallel` 的子集，默认 `exa, keenable, anysearch`）；`max_results?`（1–20，默认 8）；`time_range?`（`day`/`week`/`month`/`year`） | 并发调用所选引擎，合并去重，返回逐引擎状态、耗时与 `time_range` 处理方式。部分失败不影响成功结果；全部失败返回明确的工具错误。 |
+| `search_web` | `query`（必填）；`providers?`（`exa`、`keenable`、`anysearch`、`tavily`、`parallel` 的子集，默认 `exa, keenable, anysearch`）；`max_results?`（1–20，默认 5）；`time_range?`（`day`/`week`/`month`/`year`） | 并发调用所选引擎，合并去重，返回逐引擎状态、耗时与 `time_range` 处理方式。部分失败不影响成功结果；全部失败返回明确的工具错误。 |
 | `search_platform` | `platform`（必填：`npm`、`hn`、`stackoverflow`、`wikipedia`、`juejin`、`bilibili`、`qiita`）；`query`（必填）；`max_results?`（1–10，默认 5）；`lang?`（`zh`/`en`/`ja`，仅 Wikipedia 使用） | 直连单个平台 API，并严格按 `max_results` 截断。 |
 | `search_providers` | 无 | 不联网：列出每个引擎/平台的能力、默认组合和当前进程内冷却状态。 |
 
@@ -108,7 +108,7 @@ MCode 从本地插件目录加载插件，使用 MiniMax 格式（`.minimax-plug
 | 变量 | 默认值 | 说明 |
 |---|---|---|
 | `SEARCH_LANG` | `zh` | Wikipedia 站点默认语言（`zh`/`en`/`ja`）。 |
-| `SEARCH_MAX_RESULTS` | `8` | `search_web` 默认 `max_results`（1–20）。 |
+| `SEARCH_MAX_RESULTS` | `5` | `search_web` 默认 `max_results`（1–20）。 |
 | `SEARCH_TIMEOUT_MS` | `20000` | 单次 `search_web` 总时间预算（2000–60000 毫秒）。 |
 
 ## 调用示例

@@ -3,7 +3,9 @@ import {
   DEFAULT_WEB_PROVIDERS,
   PLATFORMS,
   parseTimeRange,
-  PLATFORM_LANG_ENUM
+  PLATFORM_LANG_ENUM,
+  DEFAULT_MAX_RESULTS,
+  SNIPPET_MAX_CHARS
 } from "./registry.mjs";
 import { WEB_ADAPTERS, PLATFORM_ADAPTERS } from "./providers/index.mjs";
 import { mergeResults } from "./core/merge.mjs";
@@ -102,7 +104,7 @@ function formatResultLines(items) {
   items.forEach((item, index) => {
     const date = item.publishedAt ? " (" + cleanText(item.publishedAt, 10) + ")" : "";
     const via = " [" + item.providers.join(", ") + "]";
-    const snippet = item.snippet ? " — " + cleanText(item.snippet, 300) : "";
+    const snippet = item.snippet ? " — " + cleanText(item.snippet, SNIPPET_MAX_CHARS) : "";
     lines.push((index + 1) + ". [" + safeTitle(item.title || item.url) + "](" + item.url + ")" + date + via + snippet);
   });
   return lines;
@@ -124,7 +126,7 @@ export async function searchWeb(args = {}) {
   }
   if (ids.length === 0) throw new Error("providers must name at least one provider");
 
-  const maxResults = parseMaxResults(args.max_results, envInt("SEARCH_MAX_RESULTS", 8, 1, 20), 20);
+  const maxResults = parseMaxResults(args.max_results, envInt("SEARCH_MAX_RESULTS", DEFAULT_MAX_RESULTS, 1, 20), 20);
   let timeRange = null;
   if (args.time_range !== undefined && args.time_range !== null && args.time_range !== "") {
     timeRange = parseTimeRange(args.time_range);
@@ -276,7 +278,7 @@ export const TOOLS = [
   {
     name: "search_web",
     description:
-      "Search the web through anonymous keyless API providers (exa, keenable, anysearch, tavily, parallel) in parallel, merge and dedupe results, and report per-provider status. Defaults to exa, keenable, anysearch. No API key, no HTML scraping, no DuckDuckGo.",
+      "Keyless multi-engine web search; defaults to exa, keenable, anysearch.",
     inputSchema: {
       type: "object",
       properties: {
@@ -287,13 +289,13 @@ export const TOOLS = [
           minItems: 1,
           maxItems: 5,
           uniqueItems: true,
-          description: "Optional explicit provider list. Defaults to exa, keenable, anysearch. See the search-router skill for recommended provider combinations per language and scenario."
+          description: "Optional provider ids; omit for defaults."
         },
-        max_results: { type: "integer", minimum: 1, maximum: 20, description: "Total merged results to return, default 8." },
+        max_results: { type: "integer", minimum: 1, maximum: 20, description: "Default 5, max 20." },
         time_range: {
           type: "string",
           enum: ["day", "week", "month", "year"],
-          description: "Optional freshness window. Natively supported by keenable and tavily, soft hint for parallel, client-side date filter for exa, ignored by anysearch."
+          description: "Optional freshness window."
         }
       },
       required: ["query"],
@@ -303,14 +305,14 @@ export const TOOLS = [
   {
     name: "search_platform",
     description:
-      "Search one platform API directly (free keyless APIs): npm, hn (Hacker News), stackoverflow, wikipedia, juejin, bilibili, qiita. GitHub is intentionally excluded (use gh CLI or dedicated GitHub tools).",
+      "Query one keyless platform API: npm, hn, stackoverflow, wikipedia, juejin, bilibili, qiita.",
     inputSchema: {
       type: "object",
       properties: {
         platform: { type: "string", enum: Object.keys(PLATFORMS), description: "Platform id." },
         query: { type: "string", description: "Search query." },
-        max_results: { type: "integer", minimum: 1, maximum: 10, description: "Number of results, default 5." },
-        lang: { type: "string", enum: PLATFORM_LANG_ENUM, description: "Language for the Wikipedia host (zh/en/ja); other platforms ignore it." }
+        max_results: { type: "integer", minimum: 1, maximum: 10, description: "Default 5, max 10." },
+        lang: { type: "string", enum: PLATFORM_LANG_ENUM, description: "Wikipedia language." }
       },
       required: ["platform", "query"],
       additionalProperties: false
@@ -318,8 +320,7 @@ export const TOOLS = [
   },
   {
     name: "search_providers",
-    description:
-      "List the search providers, their capabilities (languages, time_range support, timeout, notes), the default provider set, and current in-process cooldown state. No network calls.",
+    description: "List providers and cooldown state (no network).",
     inputSchema: { type: "object", properties: {}, additionalProperties: false }
   }
 ];

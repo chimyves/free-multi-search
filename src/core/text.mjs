@@ -16,7 +16,7 @@ export function stripHtml(value) {
 }
 
 export function cleanText(value, max) {
-  const limit = Math.max(1, Number(max) || 300);
+  const limit = Math.max(1, Number(max) || 220);
   const s = String(value == null ? "" : value)
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, " ")
     .replace(/\s+/g, " ")
