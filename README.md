@@ -21,7 +21,7 @@
 
 - **5 web engines over free, anonymous APIs**: `exa`, `keenable`, `anysearch`, `tavily` (optional) and `parallel`.
 - **7 free platform APIs**: npm, Hacker News, Stack Overflow, Wikipedia, Juejin, Bilibili, Qiita.
-- **No DuckDuckGo, no HTML scrapers, no API keys, no paid tiers, no local CLI engines.**
+- **No HTML scrapers, no API keys, no paid tiers, no local CLI engines.**
 - **Zero npm dependencies**: a single Node.js ≥ 22 ESM stdio MCP server using only built-in modules.
 - **Explainable results**: merged and de-duplicated output, per-source tags, per-provider status, explicit errors and in-memory cooldowns.
 - **Portable by design**: root `plugin.json` + `mcp.json` + `skills/search-router/SKILL.md` follow the [Agent Plugins v1 specification](https://agent-plugins.org/specification); MiniMax Code local-plugin files are included alongside.
@@ -68,7 +68,7 @@
 
 ### Not included
 
-- **Search engines**: DuckDuckGo, Bing (HTML), SearXNG public instances, Degoog, Baidu, Brave, Google CSE, Yandex, and other paid or registered-key APIs.
+- **Search engines**: Bing (HTML), SearXNG public instances, Degoog, Baidu, Brave, Google CSE, Yandex, and other paid or registered-key APIs.
 - **Platforms / media**: GitHub platform search (use the `gh` CLI or dedicated GitHub tools), V2EX (its free API only lists hot topics, not full search), Reddit, Vimeo, X, YouTube, Douban.
 - **Other tools**: `web_fetch`, weather, video search, research, cache search, deep research and scholar tools are out of scope for v1. Use the host agent's own fetch/browsing tools for page content.
 
@@ -164,7 +164,7 @@ free-multi-search/
 
 ## Caveats
 
-- The anonymous keyless endpoints are public, quota-limited services without any SLA; they may rate-limit, change or disappear. The plugin reports failures explicitly and never falls back to DuckDuckGo or HTML scraping.
+- The anonymous keyless endpoints are public, quota-limited services without any SLA; they may rate-limit, change or disappear. The plugin reports failures explicitly and never falls back to HTML scraping.
 - `tavily` is optional and not part of any recommended default combination: its keyless tier commonly returns HTTP 429 for shared IPs.
 - Verified end-to-end on Windows with Node.js v26.13.1 and MiniMax Code; other Agent Plugins clients depend on their own MCP stdio and Agent Skills support.
 

@@ -243,7 +243,7 @@ export async function searchPlatform(args = {}) {
 
 export function searchProviders() {
   const lines = [];
-  lines.push("Search providers (anonymous keyless APIs only; no HTML scraping, no DuckDuckGo):");
+  lines.push("Search providers (anonymous keyless APIs only; no HTML scraping):");
   lines.push("");
   lines.push("Web search providers:");
   for (const [id, cfg] of Object.entries(WEB_PROVIDERS)) {

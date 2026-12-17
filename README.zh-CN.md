@@ -21,7 +21,7 @@
 
 - **5 个免费匿名 API 的 Web 引擎**：`exa`、`keenable`、`anysearch`、`tavily`（可选）、`parallel`。
 - **7 个免费平台 API**：npm、Hacker News、Stack Overflow、Wikipedia、掘金、Bilibili、Qiita。
-- **没有 DuckDuckGo、没有 HTML 抓取、不需要 API key、不碰付费档、不调用本地 CLI 引擎。**
+- **没有 HTML 抓取、不需要 API key、不碰付费档、不调用本地 CLI 引擎。**
 - **零 npm 依赖**：单个 Node.js ≥ 22 ESM stdio MCP 服务，只用内置模块。
 - **结果可解释**：合并去重、来源标记、逐引擎状态、显式错误与进程内冷却。
 - **天生可移植**：根 `plugin.json` + `mcp.json` + `skills/search-router/SKILL.md` 遵循 [Agent Plugins v1 规范](https://agent-plugins.org/specification)，同时附带 MiniMax Code 本地插件格式文件。
@@ -68,7 +68,7 @@
 
 ### 不包含的内容
 
-- **搜索引擎**：DuckDuckGo、Bing（HTML）、SearXNG 公共实例、Degoog、百度、Brave、Google CSE、Yandex 等付费或需注册 key 的接口。
+- **搜索引擎**：Bing（HTML）、SearXNG 公共实例、Degoog、百度、Brave、Google CSE、Yandex 等付费或需注册 key 的接口。
 - **平台/内容**：GitHub 平台搜索（用 `gh` CLI 或专用 GitHub 工具）、V2EX（免费 API 仅热帖，不是全站搜索）、Reddit、Vimeo、X、YouTube、豆瓣。
 - **其他工具**：`web_fetch`、天气、视频搜索、research、cache、deep research、scholar 不在 v1 范围；网页正文请用宿主 Agent 自带的抓取/浏览工具。
 
@@ -164,7 +164,7 @@ free-multi-search/
 
 ## 注意事项
 
-- 匿名免 key 端点是公共、有配额、无 SLA 的服务，可能限流、变更或失效。插件会显式报错，绝不会回退到 DuckDuckGo 或 HTML 抓取。
+- 匿名免 key 端点是公共、有配额、无 SLA 的服务，可能限流、变更或失效。插件会显式报错，绝不会回退到 HTML 抓取。
 - `tavily` 是可选项，不在任何推荐默认组合中：它的匿名档对共享 IP 很容易返回 HTTP 429。
 - 已在 Windows + Node.js v26.13.1 + MiniMax Code 下完成端到端验证；其他 Agent Plugins 客户端取决于各自对 MCP stdio 与 Agent Skills 的支持。
 

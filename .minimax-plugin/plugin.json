@@ -3,7 +3,7 @@
   "name": "free-search",
   "displayName": "Free Search",
   "version": "1.0.0",
-  "description": "Free, anonymous, keyless multi-engine search for AI agents: 5 web engines and 7 platform APIs with merged results and per-provider status. No HTML scraping, no DuckDuckGo, no API keys.",
+  "description": "Free, anonymous, keyless multi-engine search for AI agents: 5 web engines and 7 platform APIs with merged results and per-provider status. No HTML scraping, no API keys.",
   "author": "chim",
   "icon": "icon.png",
   "darkIcon": "icon-dark.png",
