@@ -49,26 +49,28 @@ test("searchWeb merges default providers, dedupes and reports status", async () 
       { title: "A dup", url: "https://a.example/x", snippet: "s3" },
       { title: "C three", url: "https://c.example/3", snippet: "s4" }
     ]))],
-    ["api.anysearch.com", () => jsonResponse({ code: 0, data: { results: [{ url: "https://d.example/4", title: "D four", snippet: "s5" }] } })]
+    ["api.anysearch.com", () => jsonResponse({ code: 0, data: { results: [{ url: "https://d.example/4", title: "D four", snippet: "s5" }] } })],
+    ["search.parallel.ai", () => mcpText(JSON.stringify({ results: [{ url: "https://f.example/5", title: "F five", excerpts: ["s6"] }] }))]
   ]);
   const text = await searchWeb({ query: "测试", max_results: 5 });
-  assert.match(text, /via exa, keenable, anysearch/);
+  assert.match(text, /via exa, keenable, anysearch, parallel/);
   assert.match(text, /- exa: ok · 2 results/);
   assert.match(text, /- keenable: ok · 2 results/);
   assert.match(text, /- anysearch: ok · 1 results/);
+  assert.match(text, /- parallel: ok · 1 results/);
   assert.equal((text.match(/\[exa, keenable\]/g) || []).length, 1);
   assert.ok(text.includes("[A one]"));
   assert.ok(text.includes("untrusted data"));
   assert.ok(!text.includes("A dup"));
 });
 
-test("searchWeb defaults to 5 results and caps snippets at 220 chars", async () => {
+test("searchWeb defaults to 8 results and caps snippets at 220 chars", async () => {
   const longSnippet = "x".repeat(500);
-  const rows = Array.from({ length: 8 }, (_, i) => ({ url: "https://s" + i + ".example/p", title: "S" + i, snippet: longSnippet }));
+  const rows = Array.from({ length: 10 }, (_, i) => ({ url: "https://s" + i + ".example/p", title: "S" + i, snippet: longSnippet }));
   route([["api.anysearch.com", () => jsonResponse({ code: 0, data: { results: rows } })]]);
   const text = await searchWeb({ query: "default", providers: ["anysearch"] });
   const items = text.split("\n").filter((line) => /^\d+\. \[/.test(line));
-  assert.equal(items.length, 5);
+  assert.equal(items.length, 8);
   for (const line of items) {
     const part = line.split(" — ")[1] || "";
     assert.ok(part.length <= 220, "snippet length " + part.length);

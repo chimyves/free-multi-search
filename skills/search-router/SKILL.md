@@ -8,17 +8,17 @@ description: Route web and platform lookups (recent facts, news, Q&A, packages, 
 仅使用匿名免 key 的免费 API：5 个 Web 引擎、7 个平台 API；无 HTML 抓取、无 DuckDuckGo、无 API key。
 
 ## 工具
-- search_web({ query, providers?, max_results?, time_range? })：并发多引擎合并去重，返回逐引擎状态。省略 providers 默认 [exa, keenable, anysearch]；max_results 默认 5（1–20）；time_range 为 day/week/month/year。
+- search_web({ query, providers?, max_results?, time_range? })：并发多引擎合并去重，返回逐引擎状态。省略 providers 默认 [exa, keenable, anysearch, parallel]；max_results 默认 8（1–20）；time_range 为 day/week/month/year。
 - search_platform({ platform, query, max_results?, lang? })：直连平台 API，platform ∈ npm、hn、stackoverflow、wikipedia、juejin、bilibili、qiita；max_results 默认 5（1–10）；lang 仅 Wikipedia 使用（zh/en/ja）。
 - search_providers()：不联网，查看能力、默认组合与冷却状态。
 
 ## Web 组合（显式传 providers）
-- 通用/中英混合（默认）：["exa", "keenable", "anysearch"]
+- 通用/中英混合（默认）：["exa", "keenable", "anysearch", "parallel"]
 - 中文内容：["anysearch", "keenable", "exa"]
 - 英文/研究：["exa", "parallel", "keenable"]
 - 强时效（带 time_range）：["keenable", "exa", "parallel"]
 - 快查：["exa", "keenable"]
-- 最多 5 个引擎；tavily 可选但易 429，不进推荐组合；parallel 只适合英文。
+- 最多 5 个引擎；tavily 可选但易 429，不进推荐组合；parallel 中英文查询均可用（结果语言可能随查询变化）。
 - time_range 支持：keenable/tavily 原生，exa 客户端过滤，parallel 软提示，anysearch 忽略。失败看 Provider status；全失败会报错并列原因。
 
 ## 平台映射

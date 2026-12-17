@@ -278,7 +278,7 @@ export const TOOLS = [
   {
     name: "search_web",
     description:
-      "Keyless multi-engine web search; defaults to exa, keenable, anysearch.",
+      "Keyless multi-engine web search; defaults to exa, keenable, anysearch, parallel.",
     inputSchema: {
       type: "object",
       properties: {
@@ -291,7 +291,7 @@ export const TOOLS = [
           uniqueItems: true,
           description: "Optional provider ids; omit for defaults."
         },
-        max_results: { type: "integer", minimum: 1, maximum: 20, description: "Default 5, max 20." },
+        max_results: { type: "integer", minimum: 1, maximum: 20, description: "Default 8, max 20." },
         time_range: {
           type: "string",
           enum: ["day", "week", "month", "year"],

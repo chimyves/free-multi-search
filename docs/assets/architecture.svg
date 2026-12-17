@@ -57,7 +57,7 @@
   <text x="760" y="150" font-size="14" font-weight="700" fill="#166534" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">Web engines · keyless APIs</text>
   <text x="760" y="176" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">exa · keenable · anysearch</text>
   <text x="760" y="198" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">tavily (optional)</text>
-  <text x="760" y="220" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">parallel (English)</text>
+  <text x="760" y="220" font-size="12" fill="#14532d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">parallel (zh/en)</text>
   <text x="760" y="250" font-size="11" fill="#15803d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">HTTPS REST / MCP endpoints</text>
   <text x="760" y="268" font-size="11" fill="#15803d" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">no key · no HTML scraping</text>
 

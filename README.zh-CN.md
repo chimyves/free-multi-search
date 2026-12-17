@@ -19,7 +19,7 @@
 
 ## 为什么用 free-multi-search
 
-- **5 个免费匿名 API 的 Web 引擎**：`exa`、`keenable`、`anysearch`、`tavily`（可选）、`parallel`（英文/研究）。
+- **5 个免费匿名 API 的 Web 引擎**：`exa`、`keenable`、`anysearch`、`tavily`（可选）、`parallel`。
 - **7 个免费平台 API**：npm、Hacker News、Stack Overflow、Wikipedia、掘金、Bilibili、Qiita。
 - **没有 DuckDuckGo、没有 HTML 抓取、不需要 API key、不碰付费档、不调用本地 CLI 引擎。**
 - **零 npm 依赖**：单个 Node.js ≥ 22 ESM stdio MCP 服务，只用内置模块。
@@ -38,7 +38,7 @@
 
 | 工具 | 参数 | 行为 |
 |---|---|---|
-| `search_web` | `query`（必填）；`providers?`（`exa`、`keenable`、`anysearch`、`tavily`、`parallel` 的子集，默认 `exa, keenable, anysearch`）；`max_results?`（1–20，默认 5）；`time_range?`（`day`/`week`/`month`/`year`） | 并发调用所选引擎，合并去重，返回逐引擎状态、耗时与 `time_range` 处理方式。部分失败不影响成功结果；全部失败返回明确的工具错误。 |
+| `search_web` | `query`（必填）；`providers?`（`exa`、`keenable`、`anysearch`、`tavily`、`parallel` 的子集，默认 `exa, keenable, anysearch, parallel`）；`max_results?`（1–20，默认 8）；`time_range?`（`day`/`week`/`month`/`year`） | 并发调用所选引擎，合并去重，返回逐引擎状态、耗时与 `time_range` 处理方式。部分失败不影响成功结果；全部失败返回明确的工具错误。 |
 | `search_platform` | `platform`（必填：`npm`、`hn`、`stackoverflow`、`wikipedia`、`juejin`、`bilibili`、`qiita`）；`query`（必填）；`max_results?`（1–10，默认 5）；`lang?`（`zh`/`en`/`ja`，仅 Wikipedia 使用） | 直连单个平台 API，并严格按 `max_results` 截断。 |
 | `search_providers` | 无 | 不联网：列出每个引擎/平台的能力、默认组合和当前进程内冷却状态。 |
 
@@ -52,7 +52,7 @@
 | `keenable` | MCP 端点 `https://api.keenable.ai/mcp`（`search_web_pages`） | 新闻时效、英文来源质量高 | 原生（`published_after`） | 默认 |
 | `anysearch` | REST `https://api.anysearch.com/v1/search` | 中文结果好 | 忽略 | 默认；中文查询偏慢 |
 | `tavily` | REST `https://api.tavily.com/search`，请求头 `x-tavily-access-mode: keyless` | 通用 | 原生（`time_range`） | 可选；共享 IP 匿名限流（HTTP 429）常见 |
-| `parallel` | MCP 端点 `https://search.parallel.ai/mcp`（`web_search`） | 英文/研究结果新且质量高 | objective 软提示 | 仅英文/研究 |
+| `parallel` | MCP 端点 `https://search.parallel.ai/mcp`（`web_search`） | 结果新且质量高（中英文查询均可用） | objective 软提示 | 默认 |
 
 ### 平台 API（匿名免 key API）
 
@@ -76,7 +76,7 @@
 
 | 场景 | providers |
 |---|---|
-| 通用 / 中英混合（默认） | `exa`、`keenable`、`anysearch` |
+| 通用 / 中英混合（默认） | `exa`、`keenable`、`anysearch`、`parallel` |
 | 中文内容或新闻 | `anysearch`、`keenable`、`exa` |
 | 英文研究 | `exa`、`parallel`、`keenable` |
 | 强时效（带 `time_range`） | `keenable`、`exa`、`parallel`（未被限流时可加 `tavily`） |
@@ -108,7 +108,7 @@ MCode 从本地插件目录加载插件，使用 MiniMax 格式（`.minimax-plug
 | 变量 | 默认值 | 说明 |
 |---|---|---|
 | `SEARCH_LANG` | `zh` | Wikipedia 站点默认语言（`zh`/`en`/`ja`）。 |
-| `SEARCH_MAX_RESULTS` | `5` | `search_web` 默认 `max_results`（1–20）。 |
+| `SEARCH_MAX_RESULTS` | `8` | `search_web` 默认 `max_results`（1–20）。 |
 | `SEARCH_TIMEOUT_MS` | `20000` | 单次 `search_web` 总时间预算（2000–60000 毫秒）。 |
 
 ## 调用示例

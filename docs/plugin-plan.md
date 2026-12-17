@@ -37,9 +37,9 @@ dsh-free-search 1.2.2 是 DSH 的免费搜索插件，迁到 MCode 后以独立 
 | keenable | MCP search_web_pages | 中（中文结果域名集中） | 很好（最新新闻源） | 0.93s / 0.86s，各 8 条 | published_after | 新闻/时效首选 |
 | anysearch | REST https://api.anysearch.com/v1/search | 很好 | 好 | 4.8s / 1.3s，各 8 条 | 不支持 | 中文首选，延迟偏高 |
 | tavily | REST /search，header x-tavily-access-mode: keyless | 好 | 中（质量混杂） | 1.9s / 1.2s，各 8 条 | time_range | 通用补充 |
-| parallel | MCP https://search.parallel.ai/mcp（web_search） | 差（返回英文/日文） | 很好（最新） | 1.3s / 1.2s，各 8 条 | objective 软提示 | 仅英文/研究用 |
+| parallel | MCP https://search.parallel.ai/mcp（web_search） | 中英均可用（用户实测中文可用） | 很好（最新） | 1.3s / 1.2s，各 8 条 | objective 软提示 | 默认四引擎之一 |
 
-默认策略（写进 Skill 与工具默认值）：通用 [exa, keenable, anysearch]；中文 [anysearch, keenable, exa]；英文/研究 [exa, parallel, keenable, tavily]；强时效 [keenable, exa, tavily, parallel]；快查 [exa, keenable]。不使用 DDG，不设 auto。
+默认策略（写进 Skill 与工具默认值）：通用（默认）[exa, keenable, anysearch, parallel]；中文 [anysearch, keenable, exa]；英文/研究 [exa, parallel, keenable, tavily]；强时效 [keenable, exa, tavily, parallel]；快查 [exa, keenable]。不使用 DDG，不设 auto。
 
 ### 3.2 平台 API（匿名免 key，最终 7 个；GitHub 已剔除，改用 gh CLI）
 
@@ -72,7 +72,7 @@ dsh-free-search 1.2.2 是 DSH 的免费搜索插件，迁到 MCode 后以独立 
 free-multi-search/
   .minimax-plugin/plugin.json      # Manifest（name=free-search, category=Tools, exampleQueries, mcpServers/skills 引用）
   icon.png / icon-dark.png          # 选用 category=Tools 对应内置图标对
-  servers.mcp.json                  # mcpServers: { "free-search": { type:"stdio", command:"node", args:["./server.mjs"], env:{ SEARCH_LANG:"zh", SEARCH_MAX_RESULTS:"5", SEARCH_TIMEOUT_MS:"20000" }, timeout: 30000 } }
+  servers.mcp.json                  # mcpServers: { "free-search": { type:"stdio", command:"node", args:["./server.mjs"], env:{ SEARCH_LANG:"zh", SEARCH_MAX_RESULTS:"8", SEARCH_TIMEOUT_MS:"20000" }, timeout: 30000 } }
   server.mjs                        # stdio JSON-RPC 入口（initialize / tools/list / tools/call）
   src/
     registry.js                     # 引擎/平台元数据：id 能力、语言适配、超时、配额备注
@@ -92,7 +92,7 @@ free-multi-search/
 
 | 工具 | 参数 | 行为 |
 |---|---|---|
-| search_web | query（必填）；providers?: enum[exa,keenable,anysearch,tavily,parallel]（默认 [exa,keenable,anysearch]）；max_results?: 1–20 默认 5；time_range?: day/week/month/year | 并发调用所选引擎；返回逐引擎状态（ok/条数/耗时/错误）+ 合并去重结果；部分失败不影响其它结果，全失败报错并附原因 |
+| search_web | query（必填）；providers?: enum[exa,keenable,anysearch,tavily,parallel]（默认 [exa,keenable,anysearch,parallel]）；max_results?: 1–20 默认 8；time_range?: day/week/month/year | 并发调用所选引擎；返回逐引擎状态（ok/条数/耗时/错误）+ 合并去重结果；部分失败不影响其它结果，全失败报错并附原因 |
 | search_platform | platform（必填，enum 7 个：npm、hn、stackoverflow、wikipedia、juejin、bilibili、qiita）；query（必填）；max_results?: 1–10 默认 5；lang?: zh/en/ja | 直连平台 API；按 max_results 截断（掘金等）；限流/风控给出明确错误 |
 | search_providers | 无 | 不联网：列出每个引擎/平台的能力、适用语言、time_range 支持、配额备注、本进程冷却状态；供 Agent 决定组合 |
 
@@ -159,7 +159,7 @@ free-multi-search/
 | 匿名免费端点变更/加限流/加鉴权（exa、keenable、tavily、anysearch、parallel） | 引擎不可用 | 每引擎独立适配器 + 冷却 + 明确错误；search_providers 可查；v2 预留用户环境变量 key 扩展点 |
 | 共享出口 IP 触发 429 | 间歇失败 | 减少默认组合数量、冷却、提示换时段/配置免费档 key |
 | 平台 API 配额（GitHub 10/min、StackExchange 300/day、Bilibili 风控） | 调用失败 | 内置节流/提示；不自动重试风暴；失败信息说明配额 |
-| 中文相关性只有 anysearch 较强 | 中文检索质量波动 | 组合里保留 keenable/exa；Skill 注明场景组合；不把 parallel 用于中文 |
+| 中文相关性只有 anysearch 较强 | 中文检索质量波动 | 组合里保留 keenable/exa；Skill 注明场景组合；parallel 中英均可用（实测） |
 | 插件规范约束（文件/路径/无 secrets/无安装脚本） | 包被拒或静默忽略 | 按 local-plugin-v1 校验；零依赖、相对路径、env 仅非敏感开关 |
 | Node 版本 | 老环境跑不起来 | 要求 Node ≥ 22；MCode 运行时当前 v26；README 注明 |
 | 维护成本 | 回归 | node:test 离线测试 + 在线冒烟脚本；适配器小而独立 |

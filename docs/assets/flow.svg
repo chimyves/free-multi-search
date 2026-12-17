@@ -19,10 +19,10 @@
 
   <rect x="202" y="100" width="178" height="122" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
   <text x="216" y="128" font-size="13" font-weight="700" fill="#0f172a" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">2 · Route</text>
-  <text x="216" y="152" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">explicit providers or default</text>
-  <text x="216" y="172" font-size="11.5" fill="#334155" font-family="Consolas, Menlo, monospace">exa · keenable · anysearch</text>
-  <text x="216" y="192" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">skip providers in cooldown</text>
-  <text x="216" y="212" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">20 s total budget</text>
+  <text x="216" y="152" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">explicit or default</text>
+  <text x="216" y="172" font-size="11.5" fill="#334155" font-family="Consolas, Menlo, monospace">exa · keenable</text>
+  <text x="216" y="192" font-size="11.5" fill="#334155" font-family="Consolas, Menlo, monospace">anysearch · parallel</text>
+  <text x="216" y="212" font-size="11.5" fill="#334155" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">skip cooling · 20s budget</text>
 
   <line x1="380" y1="161" x2="398" y2="161" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow2)"/>
 

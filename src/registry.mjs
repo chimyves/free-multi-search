@@ -1,6 +1,6 @@
 export const SERVER_NAME = "free-search";
 export const VERSION = "1.0.0";
-export const DEFAULT_MAX_RESULTS = 5;
+export const DEFAULT_MAX_RESULTS = 8;
 export const SNIPPET_MAX_CHARS = 220;
 
 export const WEB_PROVIDERS = {
@@ -35,13 +35,13 @@ export const WEB_PROVIDERS = {
   parallel: {
     label: "Parallel",
     timeoutMs: 15000,
-    languages: ["en"],
+    languages: ["zh", "en"],
     timeRange: "soft",
-    note: "Anonymous MCP endpoint (web_search); no key. English/research queries only."
+    note: "Anonymous MCP endpoint (web_search); no key. Works for Chinese and English queries; result language may vary."
   }
 };
 
-export const DEFAULT_WEB_PROVIDERS = ["exa", "keenable", "anysearch"];
+export const DEFAULT_WEB_PROVIDERS = ["exa", "keenable", "anysearch", "parallel"];
 
 export const PLATFORMS = {
   npm: { label: "npm", timeoutMs: 12000, note: "registry.npmjs.com package search API." },
